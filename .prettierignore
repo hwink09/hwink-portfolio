@@ -1,0 +1,8 @@
+node_modules/
+.next/
+out/
+build/
+coverage/
+.serena/
+pnpm-lock.yaml
+next-env.d.ts
