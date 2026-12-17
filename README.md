@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hwink Portfolio
 
-## Getting Started
+Hwink Portfolio is a bilingual, single-page developer portfolio showcasing Hwink's education, internship experience, technical skills, and selected projects. The site also provides direct email and social profile links.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- English (`/en`) and Vietnamese (`/vi`) versions with a language switcher. English is the default locale.
+- In-page navigation that highlights the active section, with a dedicated menu for smaller screens.
+- Light and dark themes, a portrait carousel with manual controls, and a scrolling technology showcase. Reduced-motion preferences disable carousel autoplay and selected decorative animations.
+- Project cards for Hwink Ecommerce, Hwink Trello, and Hwink Wire, with development status, technology badges, and links to source repositories and live demos where available.
+- Localized page metadata and social previews, canonical and alternate-language URLs, `Person` JSON-LD, and generated `sitemap.xml` and `robots.txt` routes.
+
+## Tech Stack
+
+| Area                                | Tools                                                               |
+| ----------------------------------- | ------------------------------------------------------------------- |
+| Application                         | Next.js 16.5.2 (App Router and Turbopack), React 19.3.1, TypeScript |
+| Styling and UI                      | Tailwind CSS 4.3.5, shadcn/ui, Radix UI, Lucide React, React Icons  |
+| Localization                        | `next-intl`                                                         |
+| Themes and animation                | `next-themes`, Motion                                               |
+| Package management and code quality | pnpm 12.6.0, ESLint, Prettier                                       |
+
+## Project Structure
+
+```text
+.
+├── messages/                # English and Vietnamese translations
+├── public/
+│   ├── brand/               # Light and dark brand marks
+│   └── images/              # Portraits, project covers, logos, and the social preview
+├── src/
+│   ├── app/
+│   │   ├── [locale]/        # Localized page, root layout, and page metadata
+│   │   ├── globals.css      # Theme tokens, global styles, and CSS animations
+│   │   ├── robots.ts        # robots.txt route
+│   │   └── sitemap.ts       # Sitemap for both locales
+│   ├── components/
+│   │   ├── effects/         # Reveal animations and background effects
+│   │   ├── layout/          # Header, footer, and navigation
+│   │   ├── providers/       # Theme and motion providers
+│   │   ├── sections/        # Hero, About, Skills, Projects, and Contact
+│   │   ├── shared/          # Section headings, social links, and structured data
+│   │   └── ui/              # Button, sheet, and switch primitives
+│   ├── hooks/               # Active-section tracking
+│   ├── i18n/                # Locale routing, navigation, and message loading
+│   ├── lib/                 # Site configuration and shared utilities
+│   └── proxy.ts             # Locale routing proxy
+├── next.config.ts           # Next.js, Turbopack, and next-intl configuration
+└── package.json             # Dependencies, package manager, and scripts
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Installation
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Use a Node.js version compatible with Next.js and pnpm, and install pnpm `12.6.0` as declared in `package.json`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+From the repository root, install dependencies and start the development server.
 
-## Learn More
+```bash
+pnpm install
+pnpm dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Open [the English site](http://localhost:3000/en) or [the Vietnamese site](http://localhost:3000/vi).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Environment Variables
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The site runs locally with the default value below. To override it for local development, add the variable to `.env.local` in the repository root.
 
-## Deploy on Vercel
+| Variable               | Default                 | Purpose                                                                                                                         |
+| ---------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000` | Public site origin used to construct canonical and alternate-language URLs, social metadata, structured data, and sitemap URLs. |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Development Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Command             | Description                                                       |
+| ------------------- | ----------------------------------------------------------------- |
+| `pnpm dev`          | Start the Next.js development server.                             |
+| `pnpm build`        | Create the production build.                                      |
+| `pnpm start`        | Serve the production build. Run `pnpm build` first.               |
+| `pnpm lint`         | Run ESLint.                                                       |
+| `pnpm lint:fix`     | Run ESLint and apply available fixes.                             |
+| `pnpm typecheck`    | Generate Next.js types and run TypeScript without emitting files. |
+| `pnpm format`       | Format supported files with Prettier.                             |
+| `pnpm format:check` | Check formatting with Prettier.                                   |
+
+## Deployment
+
+Deploy to a host that supports the Next.js server and its locale routing proxy. Set `NEXT_PUBLIC_SITE_URL` in the build environment to the site's public origin, such as `https://portfolio.example.com`, without a trailing slash.
+
+```bash
+pnpm install
+pnpm build
+pnpm start
+```
+
+After deployment, check `/en`, `/vi`, `/sitemap.xml`, and `/robots.txt` on the public domain. Confirm that the canonical and sitemap URLs use the configured origin.
