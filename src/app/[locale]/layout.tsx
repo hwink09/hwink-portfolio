@@ -10,6 +10,7 @@ import { routing } from '@/i18n/routing'
 
 import '../globals.css'
 import { Header } from '@/components/layout/header/header'
+import { Footer } from '@/components/layout/footer/footer'
 
 // Body text and user interface
 const geistSans = Geist({
@@ -66,7 +67,10 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[lo
 
               <div className="relative z-10 flex min-h-screen flex-col">
                 <Header />
+
                 {children}
+
+                <Footer />
               </div>
             </MotionProvider>
           </ThemeProvider>

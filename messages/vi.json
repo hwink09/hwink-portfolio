@@ -114,5 +114,16 @@
       "description": "Tôi luôn sẵn sàng đón nhận cơ hội nghề nghiệp, thử thách mới và những dự án hợp tác ý nghĩa.",
       "emailAction": "Gửi email cho tôi"
     }
+  },
+
+  "Footer": {
+    "role": "Định hướng Full-stack Developer",
+    "description": "Đam mê công nghệ, không ngừng học hỏi và xây dựng những trải nghiệm số mang lại giá trị thực tế.",
+    "navigation": "Liên kết nhanh",
+    "contact": "Liên hệ",
+    "location": "Thành phố Hồ Chí Minh, Việt Nam",
+    "availability": "Sẵn sàng đón nhận cơ hội",
+    "copyright": "Bảo lưu mọi quyền.",
+    "signature": "Thiết kế bằng niềm đam mê"
   }
 }

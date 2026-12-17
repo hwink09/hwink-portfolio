@@ -114,5 +114,16 @@
       "description": "I'm open to developer opportunities, new challenges and meaningful collaborations.",
       "emailAction": "Send me an email"
     }
+  },
+
+  "Footer": {
+    "role": "Aspiring Full-stack Developer",
+    "description": "Passionate about technology, continuous learning and building meaningful digital experiences.",
+    "navigation": "Quick Links",
+    "contact": "Contact",
+    "location": "Ho Chi Minh City, Vietnam",
+    "availability": "Open to opportunities",
+    "copyright": "All rights reserved.",
+    "signature": "Designed with passion"
   }
 }
