@@ -22,5 +22,53 @@
     "viewProjects": "Explore projects",
     "downloadCV": "Download CV",
     "showPortrait": "Show portrait {number}"
+  },
+
+  "About": {
+    "eyebrow": "About me",
+    "title": "Beyond the code",
+    "description": "My background, journey and aspirations.",
+
+    "introduction": {
+      "title": "Who I am",
+      "description": "I'm Hwink, a final-year Software Engineering student at FPT University and an aspiring Full-stack Developer. I enjoy building web applications, exploring new technologies and continuously improving my skills.",
+      "values": {
+        "learning": "Continuous learning",
+        "problemSolving": "Problem solving",
+        "development": "Web development"
+      }
+    },
+
+    "education": {
+      "title": "Education",
+      "university": "FPT University",
+      "major": "Software Engineering",
+      "status": "Final-year student"
+    },
+
+    "experience": {
+      "title": "Internship Experience",
+      "company": "FPT Software",
+      "position": "Software Engineering Intern",
+      "period": "Sep 2025 – Dec 2025",
+      "duration": "4 months",
+      "description": "Completed a university internship at FPT Software, gaining hands-on experience in full-stack development, frontend development and team leadership.",
+      "scoreLabel": "Internship Score",
+      "talentPool": "Talent Pool",
+      "talentPoolDescription": "Selected member",
+      "projectsTitle": "Project Experience",
+      "projects": {
+        "labcore": {
+          "name": "Labcore Health",
+          "role": "Team Leader & Full-stack Developer",
+          "description": "Led the project team and contributed to both frontend and backend development using React, Node.js and Express.js."
+        },
+        "library": {
+          "name": "FPT Library",
+          "role": "Frontend Developer",
+          "description": "Contributed to frontend development for a real-world company project using React."
+        }
+      }
+    }
   }
 }

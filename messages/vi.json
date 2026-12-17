@@ -22,5 +22,53 @@
     "viewProjects": "Khám phá dự án",
     "downloadCV": "Tải CV",
     "showPortrait": "Hiển thị ảnh {number}"
+  },
+
+  "About": {
+    "eyebrow": "Giới thiệu",
+    "title": "Không chỉ là lập trình",
+    "description": "Thông tin về tôi, hành trình và định hướng phát triển.",
+
+    "introduction": {
+      "title": "Tôi là ai",
+      "description": "Tôi là Hwink, sinh viên năm cuối ngành Kỹ thuật phần mềm tại Đại học FPT, với định hướng trở thành Full-stack Developer. Tôi yêu thích xây dựng các ứng dụng web, khám phá công nghệ mới và không ngừng nâng cao kỹ năng của bản thân.",
+      "values": {
+        "learning": "Không ngừng học hỏi",
+        "problemSolving": "Giải quyết vấn đề",
+        "development": "Phát triển web"
+      }
+    },
+
+    "education": {
+      "title": "Học vấn",
+      "university": "Đại học FPT",
+      "major": "Kỹ thuật phần mềm",
+      "status": "Sinh viên năm cuối"
+    },
+
+    "experience": {
+      "title": "Kinh nghiệm thực tập",
+      "company": "FPT Software",
+      "position": "Thực tập sinh Kỹ thuật phần mềm",
+      "period": "09/2025 – 12/2025",
+      "duration": "4 tháng",
+      "description": "Hoàn thành kỳ thực tập của trường tại FPT Software, tích lũy kinh nghiệm thực tế về phát triển Full-stack, Frontend và dẫn dắt đội nhóm.",
+      "scoreLabel": "Điểm thực tập",
+      "talentPool": "Talent Pool",
+      "talentPoolDescription": "Được tuyển chọn",
+      "projectsTitle": "Kinh nghiệm dự án",
+      "projects": {
+        "labcore": {
+          "name": "Labcore Health",
+          "role": "Trưởng nhóm & Full-stack Developer",
+          "description": "Dẫn dắt nhóm dự án và tham gia phát triển cả Frontend lẫn Backend bằng React, Node.js và Express.js."
+        },
+        "library": {
+          "name": "FPT Library",
+          "role": "Frontend Developer",
+          "description": "Tham gia phát triển Frontend cho dự án thực tế của công ty bằng React."
+        }
+      }
+    }
   }
 }
