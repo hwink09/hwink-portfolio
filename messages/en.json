@@ -125,5 +125,10 @@
     "availability": "Open to opportunities",
     "copyright": "All rights reserved.",
     "signature": "Designed with passion"
+  },
+
+  "Metadata": {
+    "title": "Hwink | Web Developer",
+    "description": "Personal portfolio of Hwink, a Software Engineering student and aspiring Full-stack Developer. Explore my skills, experience and web development projects."
   }
 }
