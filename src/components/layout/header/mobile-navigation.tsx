@@ -13,11 +13,15 @@ import {
   SheetTitle,
   SheetTrigger
 } from '@/components/ui/sheet'
+import { useActiveSection } from '@/hooks/use-active-section'
+import { cn } from '@/lib/utils'
+
 import { navigationItems } from './navigation-items'
 
 export function MobileNavigation() {
   const t = useTranslations('Navigation')
   const [open, setOpen] = useState(false)
+  const active = useActiveSection()
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -29,7 +33,7 @@ export function MobileNavigation() {
           className="rounded-full lg:hidden"
           aria-label={t('openMenu')}
         >
-          <Menu className="size-5" />
+          <Menu className="size-5" aria-hidden="true" />
         </Button>
       </SheetTrigger>
 
@@ -43,13 +47,19 @@ export function MobileNavigation() {
           <SheetTitle className="font-heading text-xl">Hwink</SheetTitle>
         </SheetHeader>
 
-        {/* Close the menu after selecting a section */}
+        {/* Section navigation with active state */}
         <nav className="flex flex-col gap-2 px-4">
           {navigationItems.map(({ key, href }) => (
             <SheetClose key={key} asChild>
               <a
                 href={href}
-                className="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold tracking-wide uppercase transition-colors hover:bg-primary/5 hover:text-primary"
+                aria-current={active === key ? 'location' : undefined}
+                className={cn(
+                  'flex items-center justify-between rounded-xl border border-transparent px-4 py-3 text-sm font-semibold tracking-wide uppercase transition-colors motion-reduce:transition-none',
+                  active === key
+                    ? 'border-primary/15 bg-primary/5 text-primary'
+                    : 'text-muted-foreground hover:bg-primary/5 hover:text-primary'
+                )}
               >
                 {t(key)}
 

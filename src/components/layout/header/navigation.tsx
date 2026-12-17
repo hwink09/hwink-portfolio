@@ -1,15 +1,16 @@
 'use client'
 
-import { useState } from 'react'
 import { motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
-import { navigationItems, type NavigationKey } from './navigation-items'
 
+import { useActiveSection } from '@/hooks/use-active-section'
 import { cn } from '@/lib/utils'
+
+import { navigationItems } from './navigation-items'
 
 export function Navigation() {
   const t = useTranslations('Navigation')
-  const [active, setActive] = useState<NavigationKey>('home')
+  const active = useActiveSection()
 
   return (
     <nav className="hidden items-center gap-1 lg:flex">
@@ -17,7 +18,6 @@ export function Navigation() {
         <a
           key={key}
           href={href}
-          onClick={() => setActive(key)}
           aria-current={active === key ? 'location' : undefined}
           className={cn(
             'relative isolate rounded-full px-4 py-2 text-sm font-semibold tracking-wide uppercase transition-colors duration-300 motion-reduce:transition-none',
