@@ -12,5 +12,15 @@
     "contact": "Liên hệ",
     "openMenu": "Mở menu",
     "closeMenu": "Đóng menu"
+  },
+
+  "Hero": {
+    "greeting": "Xin chào, tôi là",
+    "name": "Hwink",
+    "role": "Web Developer",
+    "description": "Đam mê xây dựng các ứng dụng web hiện đại, trực quan và mang lại giá trị thực tế.",
+    "viewProjects": "Khám phá dự án",
+    "downloadCV": "Tải CV",
+    "showPortrait": "Hiển thị ảnh {number}"
   }
 }

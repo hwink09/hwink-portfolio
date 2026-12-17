@@ -52,7 +52,7 @@ export function LanguageToggle() {
             'relative isolate rounded-full px-3 py-1.5 text-xs font-semibold uppercase transition-colors',
             activeLocale === item
               ? 'text-primary-foreground'
-              : 'text-muted-foreground hover:text-foreground'
+              : 'text-foreground/80 hover:text-foreground'
           )}
         >
           {/* Shared sliding language indicator */}

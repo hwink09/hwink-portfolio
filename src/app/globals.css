@@ -242,3 +242,114 @@
 @utility section-spacing {
   @apply py-16 md:py-20 lg:py-24;
 }
+
+/* ==========================================================================
+   Ambient Background Effects
+   ========================================================================== */
+
+/* Subtle dotted background with fading edges */
+.ambient-grid {
+  background-image: radial-gradient(var(--foreground) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse at center, black 10%, transparent 75%);
+  opacity: 0.08;
+}
+
+/* Slow ambient glow animations */
+.ambient-glow {
+  animation: ambient-drift 12s ease-in-out infinite alternate;
+}
+
+.ambient-glow-secondary {
+  animation: ambient-drift 16s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes ambient-drift {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+
+  to {
+    transform: translate(-60px, 40px) scale(1.2);
+  }
+}
+
+/* ==========================================================================
+   Hero Visual Effects
+   ========================================================================== */
+
+/* Blend the portrait into the page background */
+.hero-portrait {
+  mask-image: linear-gradient(to bottom, black 0%, black 78%, transparent 100%);
+}
+
+/* Responsive glass technology icons */
+.hero-glass {
+  @apply flex size-10 items-center justify-center rounded-xl border border-brand/20 bg-background/60 shadow-lg backdrop-blur-xl sm:size-14 sm:rounded-2xl;
+}
+
+/* Rotate the orbit and its attached icons */
+.hero-orbit {
+  --orbit-duration: 24s;
+
+  animation: hero-spin var(--orbit-duration) linear infinite;
+}
+
+/* Counter-rotate icons to maintain their upright orientation */
+.hero-orbit-icon {
+  animation: hero-spin var(--orbit-duration) linear infinite reverse;
+}
+
+@keyframes hero-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   Mouse Spotlight Effect
+   ========================================================================== */
+
+/* Interactive ambient light following the pointer */
+.mouse-spotlight {
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+
+  background: radial-gradient(
+    400px circle at var(--mouse-x) var(--mouse-y),
+    color-mix(in oklch, var(--brand) 15%, transparent),
+    transparent 100%
+  );
+
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+/* Enable the spotlight on devices with a precise pointer */
+@media (hover: hover) and (pointer: fine) {
+  #home:hover > .mouse-spotlight {
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+/* Disable decorative animations when reduced motion is preferred */
+@media (prefers-reduced-motion: reduce) {
+  .ambient-glow,
+  .ambient-glow-secondary,
+  .hero-orbit,
+  .hero-orbit-icon {
+    animation: none;
+  }
+
+  .mouse-spotlight {
+    display: none;
+  }
+}

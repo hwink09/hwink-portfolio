@@ -12,5 +12,15 @@
     "contact": "Contact",
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
+  },
+
+  "Hero": {
+    "greeting": "Hello, I'm",
+    "name": "Hwink",
+    "role": "Web Developer",
+    "description": "Passionate about building modern, intuitive and meaningful web applications.",
+    "viewProjects": "Explore projects",
+    "downloadCV": "Download CV",
+    "showPortrait": "Show portrait {number}"
   }
 }
