@@ -7,32 +7,31 @@ export function MouseSpotlight() {
 
   useEffect(() => {
     const spotlight = spotlightRef.current
-    const container = spotlight?.parentElement
 
-    if (!spotlight || !container) return
+    if (!spotlight) return
 
-    // Update the spotlight position without triggering React re-renders
-    function handlePointerMove(event: PointerEvent) {
+    // Update spotlight position without triggering React re-renders
+    const handlePointerMove = (event: PointerEvent) => {
       if (event.pointerType !== 'mouse') return
 
-      const rect = container!.getBoundingClientRect()
-
-      spotlight!.style.setProperty('--mouse-x', `${event.clientX - rect.left}px`)
-      spotlight!.style.setProperty('--mouse-y', `${event.clientY - rect.top}px`)
+      spotlight.style.setProperty('--mouse-x', `${event.clientX}px`)
+      spotlight.style.setProperty('--mouse-y', `${event.clientY}px`)
+      spotlight.style.opacity = '1'
     }
 
-    container.addEventListener('pointermove', handlePointerMove)
+    // Hide spotlight when the pointer leaves the viewport
+    const handlePointerLeave = () => {
+      spotlight.style.opacity = '0'
+    }
+
+    window.addEventListener('pointermove', handlePointerMove)
+    document.documentElement.addEventListener('pointerleave', handlePointerLeave)
 
     return () => {
-      container.removeEventListener('pointermove', handlePointerMove)
+      window.removeEventListener('pointermove', handlePointerMove)
+      document.documentElement.removeEventListener('pointerleave', handlePointerLeave)
     }
   }, [])
 
-  return (
-    <div
-      ref={spotlightRef}
-      aria-hidden="true"
-      className="mouse-spotlight pointer-events-none absolute inset-0 -z-10"
-    />
-  )
+  return <div ref={spotlightRef} aria-hidden="true" className="mouse-spotlight" />
 }

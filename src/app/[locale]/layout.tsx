@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Space_Grotesk } from 'next/font/google'
 import { notFound } from 'next/navigation'
 import { hasLocale, NextIntlClientProvider } from 'next-intl'
 
+import { MouseSpotlight } from '@/components/effects/mouse-spotlight'
 import { ThemeProvider } from '@/components/providers/theme-provider'
 import { MotionProvider } from '@/components/providers/motion-provider'
 import { routing } from '@/i18n/routing'
@@ -61,8 +62,12 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[lo
         <NextIntlClientProvider>
           <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
             <MotionProvider>
-              <Header />
-              {children}
+              <MouseSpotlight />
+
+              <div className="relative z-10 flex min-h-screen flex-col">
+                <Header />
+                {children}
+              </div>
             </MotionProvider>
           </ThemeProvider>
         </NextIntlClientProvider>

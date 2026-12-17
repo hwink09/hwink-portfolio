@@ -2,7 +2,6 @@ import { ArrowRight, Download } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 
 import { AmbientBackground } from '@/components/effects/ambient-background'
-import { MouseSpotlight } from '@/components/effects/mouse-spotlight'
 import { Reveal } from '@/components/effects/reveal'
 import { Button } from '@/components/ui/button'
 
@@ -16,7 +15,6 @@ export async function HeroSection() {
     <section id="home" className="relative isolate">
       {/* Interactive background effects */}
       <AmbientBackground />
-      <MouseSpotlight />
 
       <div className="page-container flex min-h-[calc(100svh-4rem)] items-center section-spacing">
         <div className="grid w-full items-center gap-10 lg:grid-cols-2 lg:gap-8">

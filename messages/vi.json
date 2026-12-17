@@ -70,5 +70,11 @@
         }
       }
     }
+  },
+
+  "Skills": {
+    "eyebrow": "Công nghệ",
+    "title": "Công nghệ tôi sử dụng",
+    "description": "Những công nghệ và công cụ tôi sử dụng trong các dự án."
   }
 }

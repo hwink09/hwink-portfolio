@@ -70,5 +70,11 @@
         }
       }
     }
+  },
+
+  "Skills": {
+    "eyebrow": "Tech Stack",
+    "title": "Technologies I work with",
+    "description": "The technologies and tools behind my projects."
   }
 }

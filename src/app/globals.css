@@ -275,6 +275,37 @@
 }
 
 /* ==========================================================================
+   Global Mouse Spotlight
+   ========================================================================== */
+
+/* Interactive ambient light following the pointer across the viewport */
+.mouse-spotlight {
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+
+  background: radial-gradient(
+    400px circle at var(--mouse-x) var(--mouse-y),
+    color-mix(in oklch, var(--brand) 15%, transparent),
+    transparent 100%
+  );
+
+  transition: opacity 300ms ease;
+}
+
+/* Disable spotlight on touch devices */
+@media (hover: none), (pointer: coarse) {
+  .mouse-spotlight {
+    display: none;
+  }
+}
+
+/* ==========================================================================
    Hero Visual Effects
    ========================================================================== */
 
@@ -311,28 +342,44 @@
 }
 
 /* ==========================================================================
-   Mouse Spotlight Effect
+   Technology Marquee
    ========================================================================== */
 
-/* Interactive ambient light following the pointer */
-.mouse-spotlight {
-  --mouse-x: 50%;
-  --mouse-y: 50%;
-
-  background: radial-gradient(
-    400px circle at var(--mouse-x) var(--mouse-y),
-    color-mix(in oklch, var(--brand) 15%, transparent),
-    transparent 100%
-  );
-
-  opacity: 0;
-  transition: opacity 500ms ease;
+/* Fade the logos at both edges of the viewport */
+.tech-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
 }
 
-/* Enable the spotlight on devices with a precise pointer */
-@media (hover: hover) and (pointer: fine) {
-  #home:hover > .mouse-spotlight {
-    opacity: 1;
+/* Continuous horizontal scrolling */
+.tech-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: tech-scroll 50s linear infinite;
+}
+
+/* Keep both logo groups identical for seamless looping */
+.tech-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 3rem;
+  padding: 1.5rem 3rem 1.5rem 0;
+}
+
+/* Pause the animation on hover or keyboard focus */
+.tech-marquee:hover .tech-marquee-track,
+.tech-marquee:focus-within .tech-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes tech-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
   }
 }
 
@@ -340,16 +387,29 @@
    Reduced Motion
    ========================================================================== */
 
-/* Disable decorative animations when reduced motion is preferred */
 @media (prefers-reduced-motion: reduce) {
+  /* Disable decorative animations */
   .ambient-glow,
   .ambient-glow-secondary,
   .hero-orbit,
-  .hero-orbit-icon {
+  .hero-orbit-icon,
+  .tech-marquee-track {
     animation: none;
   }
 
+  /* Disable interactive spotlight */
   .mouse-spotlight {
+    display: none;
+  }
+
+  /* Allow manual scrolling through technology logos */
+  .tech-marquee {
+    overflow-x: auto;
+    mask-image: none;
+  }
+
+  /* Hide duplicated logos when animation is disabled */
+  .tech-marquee-group[aria-hidden='true'] {
     display: none;
   }
 }
