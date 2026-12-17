@@ -102,6 +102,11 @@ export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Pr
       title: t('title'),
       description: t('description'),
       images: ['/images/og-image.jpg']
+    },
+
+    // Google Search Console ownership verification
+    verification: {
+      google: 'LhU9OPOcRNrtmFhuORygFRfwwi9BQ6Q-nJVMr62EW7k'
     }
   }
 }
