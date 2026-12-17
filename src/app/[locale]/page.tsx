@@ -13,8 +13,11 @@ export default async function Home() {
         <ThemeToggle />
       </div>
 
-      <h1 className="text-3xl font-bold">{t('title')}</h1>
-      <p className="text-muted-foreground">{t('description')}</p>
+      <h1 className="font-heading text-4xl font-bold tracking-tight md:text-6xl">{t('title')}</h1>
+
+      <p className="text-base text-muted-foreground">{t('description')}</p>
+
+      <p className="font-mono text-sm text-primary">Next.js · React · TypeScript</p>
     </main>
   )
 }
