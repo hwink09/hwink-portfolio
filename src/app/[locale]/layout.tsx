@@ -12,6 +12,8 @@ import { MotionProvider } from '@/components/providers/motion-provider'
 import { StructuredData } from '@/components/shared/structured-data'
 import { routing } from '@/i18n/routing'
 import { siteConfig } from '@/lib/site-config'
+import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 
 import '../globals.css'
 
@@ -140,6 +142,10 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[lo
             </MotionProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
+
+        {/* Production analytics and performance monitoring */}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   )
