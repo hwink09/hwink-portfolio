@@ -1,8 +1,7 @@
 import Image from 'next/image'
 
-import { LanguageToggle } from '@/components/language-toggle'
-import { ThemeToggle } from '@/components/theme-toggle'
-
+import { LanguageToggle } from '@/components/layout/header/language-toggle'
+import { ThemeToggle } from '@/components/layout/header/theme-toggle'
 import { Navigation } from './navigation'
 import { MobileNavigation } from './mobile-navigation'
 

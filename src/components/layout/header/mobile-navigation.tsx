@@ -13,7 +13,6 @@ import {
   SheetTitle,
   SheetTrigger
 } from '@/components/ui/sheet'
-
 import { navigationItems } from './navigation-items'
 
 export function MobileNavigation() {

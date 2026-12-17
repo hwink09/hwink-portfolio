@@ -3,13 +3,12 @@ import { Geist, Geist_Mono, Space_Grotesk } from 'next/font/google'
 import { notFound } from 'next/navigation'
 import { hasLocale, NextIntlClientProvider } from 'next-intl'
 
-import { ThemeProvider } from '@/components/theme-provider'
-import { MotionProvider } from '@/components/motion-provider'
+import { ThemeProvider } from '@/components/providers/theme-provider'
+import { MotionProvider } from '@/components/providers/motion-provider'
 import { routing } from '@/i18n/routing'
 
-import { Header } from '@/components/layout/header'
-
 import '../globals.css'
+import { Header } from '@/components/layout/header/header'
 
 // Body text and user interface
 const geistSans = Geist({
