@@ -7,6 +7,8 @@ import { ThemeProvider } from '@/components/theme-provider'
 import { MotionProvider } from '@/components/motion-provider'
 import { routing } from '@/i18n/routing'
 
+import { Header } from '@/components/layout/header'
+
 import '../globals.css'
 
 // Body text and user interface
@@ -58,13 +60,11 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[lo
     >
       <body className="flex min-h-full flex-col font-sans">
         <NextIntlClientProvider>
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="light"
-            enableSystem={false}
-            disableTransitionOnChange
-          >
-            <MotionProvider>{children}</MotionProvider>
+          <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
+            <MotionProvider>
+              <Header />
+              {children}
+            </MotionProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

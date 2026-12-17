@@ -2,5 +2,15 @@
   "Home": {
     "title": "Hwink Portfolio",
     "description": "Chào mừng đến với portfolio cá nhân của tôi."
+  },
+
+  "Navigation": {
+    "home": "Trang chủ",
+    "about": "Giới thiệu",
+    "skills": "Kỹ năng",
+    "projects": "Dự án",
+    "contact": "Liên hệ",
+    "openMenu": "Mở menu",
+    "closeMenu": "Đóng menu"
   }
 }

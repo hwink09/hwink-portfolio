@@ -217,9 +217,10 @@
     @apply border-border outline-ring/50;
   }
 
-  /* Default document typography */
+  /* Default typography and smooth anchor navigation */
   html {
-    @apply font-sans;
+    @apply scroll-smooth font-sans motion-reduce:scroll-auto;
+    scroll-padding-top: 6rem;
   }
 
   /* Default page background and text colors */
