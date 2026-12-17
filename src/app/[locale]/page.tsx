@@ -1,5 +1,6 @@
 import { AboutSection } from '@/components/sections/about/about-section'
 import { HeroSection } from '@/components/sections/hero/hero-section'
+import { ProjectsSection } from '@/components/sections/projects/projects-section'
 import { SkillsSection } from '@/components/sections/skills/skills-section'
 
 export default function HomePage() {
@@ -8,6 +9,7 @@ export default function HomePage() {
       <HeroSection />
       <AboutSection />
       <SkillsSection />
+      <ProjectsSection />
     </main>
   )
 }

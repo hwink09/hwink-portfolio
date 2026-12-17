@@ -76,5 +76,32 @@
     "eyebrow": "Tech Stack",
     "title": "Technologies I work with",
     "description": "The technologies and tools behind my projects."
+  },
+
+  "Projects": {
+    "eyebrow": "Featured Projects",
+    "title": "Things I've built",
+    "description": "A collection of personal projects that reflect my passion for web development.",
+    "status": {
+      "inDevelopment": "In Development",
+      "completed": "Completed"
+    },
+    "actions": {
+      "liveDemo": "Live Demo"
+    },
+    "items": {
+      "ecommerce": {
+        "category": "E-commerce Platform",
+        "description": "A full-stack e-commerce platform for laptops, smartphones and technology products. Currently under active development."
+      },
+      "trello": {
+        "category": "Task Management",
+        "description": "A Trello-inspired application for organizing tasks, managing boards and collaborating with team members."
+      },
+      "hwinkwire": {
+        "category": "Real-time Communication",
+        "description": "A real-time messaging application designed for seamless communication and connection."
+      }
+    }
   }
 }

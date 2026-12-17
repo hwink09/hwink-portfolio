@@ -76,5 +76,32 @@
     "eyebrow": "Công nghệ",
     "title": "Công nghệ tôi sử dụng",
     "description": "Những công nghệ và công cụ tôi sử dụng trong các dự án."
+  },
+
+  "Projects": {
+    "eyebrow": "Dự án nổi bật",
+    "title": "Những dự án của tôi",
+    "description": "Các dự án cá nhân thể hiện niềm đam mê của tôi với phát triển web.",
+    "status": {
+      "inDevelopment": "Đang phát triển",
+      "completed": "Đã hoàn thành"
+    },
+    "actions": {
+      "liveDemo": "Trải nghiệm"
+    },
+    "items": {
+      "ecommerce": {
+        "category": "Thương mại điện tử",
+        "description": "Nền tảng thương mại điện tử full-stack dành cho laptop, điện thoại và các sản phẩm công nghệ. Hiện đang trong quá trình phát triển."
+      },
+      "trello": {
+        "category": "Quản lý công việc",
+        "description": "Ứng dụng lấy cảm hứng từ Trello, hỗ trợ tổ chức công việc, quản lý bảng và cộng tác với các thành viên trong nhóm."
+      },
+      "hwinkwire": {
+        "category": "Giao tiếp thời gian thực",
+        "description": "Ứng dụng nhắn tin thời gian thực hướng đến trải nghiệm giao tiếp và kết nối liền mạch."
+      }
+    }
   }
 }
