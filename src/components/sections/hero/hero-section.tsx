@@ -6,7 +6,7 @@ import { Reveal } from '@/components/effects/reveal'
 import { Button } from '@/components/ui/button'
 
 import { HeroVisual } from './hero-visual'
-import { SocialLinks } from './social-links'
+import { SocialLinks } from '@/components/shared/social-links'
 
 export async function HeroSection() {
   const t = await getTranslations('Hero')

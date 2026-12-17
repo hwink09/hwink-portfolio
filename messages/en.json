@@ -103,5 +103,16 @@
         "description": "A real-time messaging application designed for seamless communication and connection."
       }
     }
+  },
+
+  "Contact": {
+    "eyebrow": "Get in touch",
+    "title": "Let's work together",
+    "description": "Have an opportunity or a project in mind? Let's connect.",
+    "card": {
+      "title": "Let's build something great.",
+      "description": "I'm open to developer opportunities, new challenges and meaningful collaborations.",
+      "emailAction": "Send me an email"
+    }
   }
 }

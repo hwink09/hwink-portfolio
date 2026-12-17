@@ -103,5 +103,16 @@
         "description": "Ứng dụng nhắn tin thời gian thực hướng đến trải nghiệm giao tiếp và kết nối liền mạch."
       }
     }
+  },
+
+  "Contact": {
+    "eyebrow": "Liên hệ",
+    "title": "Hãy cùng làm việc",
+    "description": "Bạn có cơ hội hoặc ý tưởng dự án? Hãy kết nối với tôi.",
+    "card": {
+      "title": "Cùng tạo nên những điều tuyệt vời.",
+      "description": "Tôi luôn sẵn sàng đón nhận cơ hội nghề nghiệp, thử thách mới và những dự án hợp tác ý nghĩa.",
+      "emailAction": "Gửi email cho tôi"
+    }
   }
 }
