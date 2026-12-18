@@ -1,14 +1,12 @@
 name: CI
 
-# Run CI on production pushes and pull requests
 on:
   push:
-    branches: [master]
+    branches: [main, develop]
   pull_request:
-    branches: [master]
+    branches: [main, develop]
   workflow_dispatch:
 
-# Restrict repository permissions
 permissions:
   contents: read
 
@@ -22,41 +20,32 @@ jobs:
       NEXT_TELEMETRY_DISABLED: '1'
 
     steps:
-      # Checkout source code
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      # Read pnpm version from package.json
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
 
-      # Setup Node.js and dependency cache
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: pnpm
 
-      # Install locked dependencies
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # Check code formatting
       - name: Format check
         run: pnpm format:check
 
-      # Check ESLint rules
       - name: Lint
         run: pnpm lint
 
-      # Generate Next.js route types
       - name: Generate Next.js types
         run: pnpm exec next typegen
 
-      # Validate TypeScript
       - name: Typecheck
         run: pnpm typecheck
 
-      # Verify production build
       - name: Build
         run: pnpm build
