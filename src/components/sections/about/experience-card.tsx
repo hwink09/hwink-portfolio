@@ -65,9 +65,7 @@ export async function ExperienceCard() {
         </div>
       </div>
 
-      <p className="text-sm leading-relaxed text-muted-foreground">
-        {t('description')}
-      </p>
+      <p className="text-sm leading-relaxed text-muted-foreground">{t('description')}</p>
 
       {/* Internship achievements */}
       <div className="grid grid-cols-2 gap-3">
