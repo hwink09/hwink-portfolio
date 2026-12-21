@@ -11,11 +11,17 @@
     "projects": "Dự án",
     "contact": "Liên hệ",
     "openMenu": "Mở menu",
+    "darkMode": "Chế độ tối",
+    "language": "Ngôn ngữ",
     "closeMenu": "Đóng menu"
   },
 
   "Hero": {
     "greeting": "Xin chào, tôi là",
+    "intro": {
+      "loading": "Đang tải portfolio",
+      "links": "kết nối"
+    },
     "name": "Hwink",
     "role": "Web Developer",
     "description": "Đam mê xây dựng các ứng dụng web hiện đại, trực quan và mang lại giá trị thực tế.",
@@ -112,7 +118,9 @@
     "card": {
       "title": "Cùng tạo nên những điều tuyệt vời.",
       "description": "Tôi luôn sẵn sàng đón nhận cơ hội nghề nghiệp, thử thách mới và những dự án hợp tác ý nghĩa.",
-      "emailAction": "Gửi email cho tôi"
+      "copyEmail": "Sao chép địa chỉ email",
+      "emailCopied": "Đã sao chép địa chỉ email.",
+      "emailCopyFailed": "Không thể sao chép địa chỉ email."
     }
   },
 

@@ -1,3 +1,4 @@
+// Lucian UX/UI Prompt #373 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#373
 'use client'
 
 import { motion } from 'motion/react'
@@ -7,6 +8,7 @@ import { useActiveSection } from '@/hooks/use-active-section'
 import { cn } from '@/lib/utils'
 
 import { navigationItems } from './navigation-items'
+import styles from './navigation.module.css'
 
 export function Navigation() {
   const t = useTranslations('Navigation')
@@ -20,8 +22,8 @@ export function Navigation() {
           href={href}
           aria-current={active === key ? 'location' : undefined}
           className={cn(
-            'relative isolate rounded-full px-4 py-2 text-sm font-semibold tracking-wide uppercase transition-colors duration-300 motion-reduce:transition-none',
-            active === key ? 'text-primary' : 'text-muted-foreground hover:text-primary'
+            'relative isolate rounded-full px-4 py-2 text-sm font-semibold tracking-wide uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+            active === key ? 'text-primary' : ['text-muted-foreground', styles.underline]
           )}
         >
           {/* Sliding glass indicator */}
