@@ -38,28 +38,30 @@ const socialLinks = [
   }
 ] as const
 
-export function SocialLinks() {
+export function SocialLinks({ showEmail = true }: { showEmail?: boolean }) {
   return (
     <div className="flex flex-wrap items-center gap-3">
-      {socialLinks.map(({ name, href, Icon, className }) => (
-        <a
-          key={name}
-          href={href}
-          target={href.startsWith('mailto:') ? undefined : '_blank'}
-          rel={href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
-          aria-label={name}
-          title={name}
-          className={cn(
-            'inline-flex size-11 items-center justify-center rounded-full border',
-            'transition-all duration-300 hover:-translate-y-1 hover:scale-110',
-            'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-            'motion-reduce:transform-none motion-reduce:transition-none',
-            className
-          )}
-        >
-          <Icon className="size-5" aria-hidden="true" />
-        </a>
-      ))}
+      {socialLinks
+        .filter(({ name }) => showEmail || name !== 'Email')
+        .map(({ name, href, Icon, className }) => (
+          <a
+            key={name}
+            href={href}
+            target={href.startsWith('mailto:') ? undefined : '_blank'}
+            rel={href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+            aria-label={name}
+            title={name}
+            className={cn(
+              'inline-flex size-11 items-center justify-center rounded-full border',
+              'transition-all duration-300 hover:-translate-y-1 hover:scale-110',
+              'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+              'motion-reduce:transform-none motion-reduce:transition-none',
+              className
+            )}
+          >
+            <Icon className="size-5" aria-hidden="true" />
+          </a>
+        ))}
     </div>
   )
 }

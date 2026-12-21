@@ -1,8 +1,10 @@
+// Lucian UX/UI Prompt #421 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#421
 import { getTranslations } from 'next-intl/server'
 
 import { Reveal } from '@/components/effects/reveal'
 import { SectionHeading } from '@/components/shared/section-heading'
 
+import styles from './skills-section.module.css'
 import { skills } from './skills-data'
 
 export async function SkillsSection() {
@@ -16,22 +18,14 @@ export async function SkillsSection() {
 
       {/* Infinite technology logo marquee */}
       <Reveal delay={0.2}>
-        <div className="tech-marquee">
-          <div className="tech-marquee-track">
+        <div className={styles.marquee}>
+          <div className={styles.track}>
             {[0, 1].map((copy) => (
-              <ul
-                key={copy}
-                aria-hidden={copy === 1 ? true : undefined}
-                className="tech-marquee-group"
-              >
+              <ul key={copy} aria-hidden={copy === 1 ? true : undefined} className={styles.group}>
                 {skills.map(({ name, Icon, color }) => (
-                  <li key={name} title={name} className="flex shrink-0 items-center justify-center">
-                    <Icon
-                      role="img"
-                      aria-label={name}
-                      style={{ color }}
-                      className="size-10 transition-transform duration-300 hover:scale-110 motion-reduce:transition-none sm:size-12"
-                    />
+                  <li key={name} tabIndex={copy === 0 ? 0 : undefined} className={styles.logo}>
+                    <Icon aria-hidden="true" style={{ color }} className="size-10 sm:size-12" />
+                    <span className={styles.name}>{name}</span>
                   </li>
                 ))}
               </ul>

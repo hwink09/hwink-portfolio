@@ -1,7 +1,9 @@
 'use client'
 
 import type { ReactNode } from 'react'
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
+
+import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion'
 
 interface RevealProps {
   children: ReactNode
@@ -10,15 +12,16 @@ interface RevealProps {
 }
 
 export function Reveal({ children, delay = 0, className }: RevealProps) {
-  const reducedMotion = useReducedMotion()
+  const reducedMotion = usePrefersReducedMotion()
 
   return (
     <motion.div
       initial={{
         opacity: 0,
-        y: reducedMotion ? 0 : 24,
-        filter: reducedMotion ? 'blur(0px)' : 'blur(6px)'
+        y: 24,
+        filter: 'blur(6px)'
       }}
+      animate={reducedMotion ? { opacity: 1, y: 0, filter: 'blur(0px)' } : undefined}
       whileInView={{
         opacity: 1,
         y: 0,

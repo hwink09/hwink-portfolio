@@ -1,0 +1,126 @@
+.marquee {
+  overflow: clip;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: scroll 50s linear infinite;
+}
+
+.group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 3rem;
+  padding: 1.5rem;
+}
+
+.logo {
+  position: relative;
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+.name {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  color: var(--foreground);
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+.logo:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.logo:focus-visible,
+.logo:focus-visible .name {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .marquee:hover .track {
+    animation-play-state: paused;
+  }
+
+  .marquee:has(.logo:hover) .logo:not(:hover, :focus-visible) {
+    opacity: 0.35;
+  }
+
+  .logo:hover,
+  .logo:hover .name {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .logo {
+    transition: opacity 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .logo svg {
+    transition: transform 450ms cubic-bezier(0.34, 1.45, 0.64, 1);
+  }
+
+  .logo:focus-visible svg {
+    transform: scale(1.06);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .logo:hover svg {
+      transform: scale(1.06);
+    }
+  }
+}
+
+.marquee:has(.logo:focus-visible) {
+  overflow-x: auto;
+  mask-image: none;
+}
+
+.marquee:has(.logo:focus-visible) .track {
+  animation: none;
+}
+
+.marquee:has(.logo:focus-visible) .group[aria-hidden='true'] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  .marquee {
+    overflow-x: auto;
+    mask-image: none;
+  }
+
+  .track {
+    animation: none;
+  }
+
+  .group[aria-hidden='true'] {
+    display: none;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .logo,
+  .name {
+    opacity: 1;
+  }
+}
+
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}

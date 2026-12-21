@@ -1,0 +1,53 @@
+.mask {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  overflow: clip;
+  overflow-clip-margin: 0.2em;
+  vertical-align: top;
+}
+
+.line {
+  display: block;
+  transform-origin: 0 100%;
+}
+
+.underline {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: -0.18em;
+  width: 62%;
+  height: 0.33em;
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 240;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-intro='loading'] :is(.line, .underline) {
+    visibility: hidden;
+    animation: none;
+  }
+
+  .line {
+    animation: reveal 900ms cubic-bezier(0.2, 0.9, 0.2, 1) both;
+  }
+
+  .underline {
+    animation: draw 700ms cubic-bezier(0.6, 0, 0.2, 1) 950ms both;
+  }
+}
+
+@keyframes reveal {
+  from {
+    transform: translateY(108%) rotate(4deg);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 240;
+  }
+}

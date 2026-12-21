@@ -1,11 +1,14 @@
 'use client'
 
 import Image from 'next/image'
-import { useEffect, useState } from 'react'
-import { motion, useReducedMotion } from 'motion/react'
+import { useContext, useEffect, useState } from 'react'
+import { motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 
+import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion'
 import { cn } from '@/lib/utils'
+
+import { HeroIntroRunning } from './hero-intro'
 
 interface PortraitCarouselProps {
   name: string
@@ -24,20 +27,21 @@ const SLIDE_DISTANCE = 28
 
 export function PortraitCarousel({ name }: PortraitCarouselProps) {
   const t = useTranslations('Hero')
-  const reducedMotion = useReducedMotion()
+  const reducedMotion = usePrefersReducedMotion()
+  const introRunning = useContext(HeroIntroRunning)
 
   const [activeIndex, setActiveIndex] = useState(0)
 
   // Automatically cycle through portraits
   useEffect(() => {
-    if (reducedMotion) return
+    if (reducedMotion || introRunning) return
 
     const timeout = window.setTimeout(() => {
       setActiveIndex((current) => (current + 1) % portraits.length)
     }, AUTOPLAY_INTERVAL)
 
     return () => window.clearTimeout(timeout)
-  }, [activeIndex, reducedMotion])
+  }, [activeIndex, introRunning, reducedMotion])
 
   return (
     <div className="relative">
