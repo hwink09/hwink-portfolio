@@ -4,5 +4,7 @@ out/
 build/
 coverage/
 .serena/
+.agents/skills/lucian-uxui/
+.impeccable/hook.cache.json
 pnpm-lock.yaml
 next-env.d.ts

@@ -10,7 +10,7 @@ export function Header() {
     <header className="sticky top-4 z-50">
       <div className="page-container">
         {/* Floating glass navigation bar */}
-        <div className="flex min-h-16 items-center justify-between gap-4 rounded-full border bg-background/80 px-4 shadow-sm backdrop-blur-xl sm:px-6">
+        <div className="flex min-h-16 items-center justify-between gap-2 rounded-full border bg-background/80 px-4 shadow-sm backdrop-blur-xl sm:gap-4 sm:px-6">
           {/* Theme-aware brand logo */}
           <a href="#home" className="shrink-0" aria-label="Hwink">
             <Image

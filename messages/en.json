@@ -11,11 +11,17 @@
     "projects": "Projects",
     "contact": "Contact",
     "openMenu": "Open menu",
+    "darkMode": "Dark mode",
+    "language": "Language",
     "closeMenu": "Close menu"
   },
 
   "Hero": {
     "greeting": "Hello, I'm",
+    "intro": {
+      "loading": "Loading portfolio",
+      "links": "links"
+    },
     "name": "Hwink",
     "role": "Web Developer",
     "description": "Passionate about building modern, intuitive and meaningful web applications.",
@@ -112,7 +118,9 @@
     "card": {
       "title": "Let's build something great.",
       "description": "I'm open to developer opportunities, new challenges and meaningful collaborations.",
-      "emailAction": "Send me an email"
+      "copyEmail": "Copy email address",
+      "emailCopied": "Email address copied.",
+      "emailCopyFailed": "Couldn't copy the email address."
     }
   },
 

@@ -1,10 +1,11 @@
-import { ArrowUpRight, Mail, Send } from 'lucide-react'
+import { Mail } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 
 import { Reveal } from '@/components/effects/reveal'
 import { SectionHeading } from '@/components/shared/section-heading'
 import { SocialLinks } from '@/components/shared/social-links'
-import { Button } from '@/components/ui/button'
+
+import { ContactEmail } from './contact-email'
 
 const email = 'hwink.dev@gmail.com'
 
@@ -36,25 +37,11 @@ export async function ContactSection() {
                 {t('card.description')}
               </p>
 
-              <a
-                href={`mailto:${email}`}
-                className="font-medium break-all text-primary hover:underline"
-              >
-                {email}
-              </a>
-
-              {/* Direct email action */}
-              <Button size="lg" asChild>
-                <a href={`mailto:${email}`}>
-                  <Send aria-hidden="true" />
-                  {t('card.emailAction')}
-                  <ArrowUpRight aria-hidden="true" />
-                </a>
-              </Button>
+              <ContactEmail email={email} />
 
               {/* Social profiles */}
               <div className="mt-2 flex w-full justify-center border-t pt-6">
-                <SocialLinks />
+                <SocialLinks showEmail={false} />
               </div>
             </div>
           </div>

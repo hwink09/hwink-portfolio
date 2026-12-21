@@ -1,0 +1,121 @@
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  overflow: clip;
+  pointer-events: none;
+  color: var(--foreground);
+}
+
+.top,
+.bottom {
+  position: absolute;
+  inset-inline: 0;
+  height: 50.5%;
+  background: var(--background);
+  transition: transform 900ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.top {
+  top: 0;
+}
+.bottom {
+  bottom: 0;
+}
+
+.intro[data-intro='open'] .top {
+  transform: translateY(-101%);
+}
+.intro[data-intro='open'] .bottom {
+  transform: translateY(101%);
+}
+
+.name,
+.counter {
+  position: absolute;
+  inset-inline: max(20px, calc((100% - 72rem) / 2));
+  transition: opacity 300ms;
+}
+
+.name {
+  top: 20px;
+  font-weight: 900;
+}
+
+.counter {
+  top: min(calc(100% - 26px), calc(100svh - 7rem));
+  transform: translateY(-100%);
+}
+.counter small {
+  color: var(--muted-foreground);
+}
+
+.number {
+  font-size: 74px;
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.number span {
+  margin-inline-start: 2px;
+  font-size: 24px;
+  vertical-align: top;
+}
+
+.track {
+  height: 2px;
+  margin-top: 12px;
+  background: var(--border);
+}
+
+.bar {
+  height: 100%;
+  background: var(--primary);
+}
+
+.intro[data-intro='open'] :is(.name, .counter) {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro[data-intro='loading'] [data-intro-stage] {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  .intro[data-intro='loading'] [data-intro-stage='portrait'] {
+    transform: scale(1.08);
+    clip-path: inset(12% 8% 12% 8% round 14px);
+  }
+
+  .intro[data-intro='open'] [data-intro-stage] {
+    transition:
+      opacity 600ms,
+      transform 800ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: 150ms;
+  }
+
+  .intro[data-intro='open'] [data-intro-stage='portrait'] {
+    clip-path: inset(0 round 14px);
+    transition:
+      opacity 600ms,
+      transform 1200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      clip-path 1100ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: 250ms;
+  }
+
+  .intro[data-intro='open'] [data-intro-stage='details'] {
+    transition-delay: 600ms;
+  }
+  .intro[data-intro='open'] [data-intro-stage='name'] {
+    transition-delay: 450ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay {
+    display: none;
+  }
+}

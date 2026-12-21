@@ -1,3 +1,4 @@
+// Lucian UX/UI Prompt #049 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#049
 import Image from 'next/image'
 import { ArrowUpRight } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
@@ -6,6 +7,7 @@ import { SiGithub } from 'react-icons/si'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
+import styles from './project-card.module.css'
 import { technologies } from './project-technologies'
 import type { Project } from './projects-data'
 
@@ -20,7 +22,8 @@ export async function ProjectCard({ project }: ProjectCardProps) {
   return (
     <article
       className={cn(
-        'group grid h-full overflow-hidden rounded-2xl border bg-card/60 backdrop-blur-sm transition-shadow duration-300 hover:shadow-lg',
+        styles.card,
+        'grid h-full overflow-hidden rounded-2xl border bg-card/60 backdrop-blur-sm',
         project.featured && 'lg:grid-cols-2'
       )}
     >
@@ -33,7 +36,7 @@ export async function ProjectCard({ project }: ProjectCardProps) {
           sizes={
             project.featured ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 768px) 50vw, 100vw'
           }
-          className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none"
+          className={cn(styles.cover, 'object-cover')}
         />
       </div>
 

@@ -6,7 +6,6 @@ import { notFound } from 'next/navigation'
 import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { getTranslations } from 'next-intl/server'
 
-import { MouseSpotlight } from '@/components/effects/mouse-spotlight'
 import { Footer } from '@/components/layout/footer/footer'
 import { Header } from '@/components/layout/header/header'
 import { MotionProvider } from '@/components/providers/motion-provider'
@@ -121,8 +120,6 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[lo
         <NextIntlClientProvider>
           <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
             <MotionProvider>
-              <MouseSpotlight />
-
               <div className="relative z-10 flex min-h-screen flex-col">
                 <Header />
                 {children}

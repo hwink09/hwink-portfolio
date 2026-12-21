@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import { getTranslations } from 'next-intl/server'
 import { SiReact, SiNodedotjs, SiExpress } from 'react-icons/si'
-import { Award, CalendarDays, Users, Library } from 'lucide-react'
+import { Award, BriefcaseBusiness, CalendarDays, Users, Library } from 'lucide-react'
 
 import { AboutCard } from './about-card'
 
@@ -42,7 +42,7 @@ export async function ExperienceCard() {
   const t = await getTranslations('About.experience')
 
   return (
-    <AboutCard>
+    <AboutCard icon={BriefcaseBusiness} title={t('company')} className="md:col-span-3">
       {/* Company information */}
       <div className="flex flex-wrap items-center gap-4">
         <div className="rounded-xl bg-white p-3">
@@ -56,8 +56,6 @@ export async function ExperienceCard() {
         </div>
 
         <div className="space-y-1">
-          <h3 className="font-heading text-xl font-semibold">{t('company')}</h3>
-
           <p className="text-sm text-muted-foreground">{t('position')}</p>
 
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
@@ -67,7 +65,9 @@ export async function ExperienceCard() {
         </div>
       </div>
 
-      <p className="text-sm leading-relaxed text-muted-foreground">{t('description')}</p>
+      <p className="text-sm leading-relaxed text-muted-foreground">
+        {t('description')}
+      </p>
 
       {/* Internship achievements */}
       <div className="grid grid-cols-2 gap-3">
